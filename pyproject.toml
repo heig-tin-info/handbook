@@ -92,4 +92,7 @@ build-backend = "hatchling.build"
 # mkdocs-plugin-exercises caps pymdown-extensions below 11 and Zensical needs
 # 11 or later; the cap is stale, so the two live in one environment.
 override-dependencies = ["pymdown-extensions>=11.0"]
+# soupsieve 4 (security fixes) requires Python 3.11.5; without this the lock
+# keeps a vulnerable soupsieve 2.10 fork for Python 3.11.0 to 3.11.4.
+environments = ["python_full_version >= '3.11.5'"]
 
